@@ -32,3 +32,8 @@ class UserService:
         """Look up a user's identifier by name."""
         logger.info("Resolved the user id for user %s", user_name)
         return self.users.get_user_id(user_name)
+
+    def get_all_users(self) -> list[dict]:
+        """Get all users."""
+        logger.info("Retrieved all users")
+        return self.users.list_users()

@@ -6,10 +6,7 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.schemas import (
-    PortfolioIdResponse,
-    UserIdResponse,
-)
+from api.schemas import PortfolioIdResponse, UserIdResponse
 from services.portfolio_service import PortfolioService
 from services.user_service import UserService
 
