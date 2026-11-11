@@ -4,9 +4,9 @@ import logging
 import os
 from enum import Enum
 
-from repositories.portfolio import PortfolioRepository
-from repositories.position import PositionRepository
-from repositories.transaction import TransactionRepository
+from db.portfolio import PortfolioRepository
+from db.position import PositionRepository
+from db.transaction import TransactionRepository
 
 DATABASE_DIR = "database"
 DB_FILE = os.path.join(DATABASE_DIR, "tradingplatform.db")
@@ -25,7 +25,7 @@ class TradingService:
     """Coordinate order validation and repository updates."""
 
     def __init__(self, db_path: str = DB_FILE) -> None:
-        """Initialize repositories for the selected database."""
+        """Initialize db for the selected database."""
         self.transactions = TransactionRepository(db_path)
         self.portfolios = PortfolioRepository(db_path)
         self.positions = PositionRepository(db_path)

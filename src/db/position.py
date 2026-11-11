@@ -1,6 +1,6 @@
 """Portfolio repository module for managing investment portfolio holdings."""
 
-from repositories.repository import BaseRepository
+from db.repository import BaseRepository
 
 
 class PositionRepository(BaseRepository):

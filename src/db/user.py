@@ -1,6 +1,6 @@
 """user repository module for managing users."""
 
-from repositories.repository import BaseRepository
+from db.repository import BaseRepository
 
 
 class UserRepository(BaseRepository):

@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.append(os.path.join(os.getcwd(), "src"))
-from repositories.position import PositionRepository
+from db.position import PositionRepository
 
 DB_FILE = "src/test.db"
 

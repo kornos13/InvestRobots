@@ -3,11 +3,11 @@
 from collections.abc import Iterable
 from typing import Any
 
-from repositories.utils import connect_to_db
+from db.utils import connect_to_db
 
 
 class BaseRepository:
-    """Provide common SQLite operations for repositories."""
+    """Provide common SQLite operations for db."""
 
     def __init__(self, db_name: str):
         self.db_name = db_name

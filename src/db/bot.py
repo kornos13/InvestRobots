@@ -1,6 +1,6 @@
 """Bots repository module for managing trading bot records."""
 
-from repositories.repository import BaseRepository
+from db.repository import BaseRepository
 
 
 class BotRepository(BaseRepository):
@@ -23,6 +23,7 @@ class BotRepository(BaseRepository):
             name TEXT NOT NULL,
             creation_date DATETIME NOT NULL DEFAULT (CURRENT_TIMESTAMP),
             bot_type TEXT,
+            status TEXT NOT NULL DEFAULT 'stopped',
 
             CHECK (bot_type IN ('AI', 'Rule-Based', 'Hybrid')),
             UNIQUE (user_id, name),

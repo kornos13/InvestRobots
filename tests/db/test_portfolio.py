@@ -9,7 +9,7 @@ import unittest
 
 sys.path.append(os.path.join(os.getcwd(), "src"))
 
-from repositories.portfolio import PortfolioRepository
+from db.portfolio import PortfolioRepository
 
 DB_FILE = "src/test.db"
 
@@ -109,7 +109,7 @@ class TestDBBalance(unittest.TestCase):
 
         self.portfolio_repo.insert_portfolio(user_id=1, name="ETF Portfolio", cash=6000)
 
-        cash = self.portfolio_repo.list_portfolios()
+        cash = self.portfolio_repo.list_portfolios(user_id=1)
 
         self.assertEqual(len(cash), 2)
 
@@ -127,7 +127,7 @@ class TestDBBalance(unittest.TestCase):
 
         self.portfolio_repo.insert_portfolio(user_id=1, name="ETF Portfolio", cash=6000)
 
-        cash = self.portfolio_repo.list_portfolios()
+        cash = self.portfolio_repo.list_portfolios(user_id=1)
 
         self.assertEqual(len(cash), 2)
 

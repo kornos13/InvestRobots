@@ -3,7 +3,7 @@
 import logging
 import os
 
-from repositories.portfolio import PortfolioRepository
+from db.portfolio import PortfolioRepository
 
 DATABASE_DIR = "database"
 DB_FILE = os.path.join(DATABASE_DIR, "tradingplatform.db")
@@ -40,3 +40,8 @@ class PortfolioService:
             portfolio_name,
         )
         return self.portfolios.get_portfolio_id(user_id, portfolio_name)
+
+    def get_client_portfolios(self, user_id: int) -> list[dict]:
+        """Get all portfolios for a given user."""
+        logger.info("Fetching portfolios for user id=%s", user_id)
+        return self.portfolios.list_portfolios(user_id)

@@ -1,6 +1,6 @@
 """Portfolio repository module for managing portfolio portfolio records."""
 
-from repositories.repository import BaseRepository
+from db.repository import BaseRepository
 
 
 class PortfolioRepository(BaseRepository):
@@ -121,9 +121,9 @@ class PortfolioRepository(BaseRepository):
             )
         return int(portfolio_id)
 
-    def list_portfolios(self) -> list:
+    def list_portfolios(self, user_id: int) -> list:
         """
-        Retrieve all portfolios.
+        Retrieve all portfolios for a specific client.
         """
 
         sql = """
@@ -134,9 +134,11 @@ class PortfolioRepository(BaseRepository):
             cash,
             date
         FROM portfolios
+        WHERE user_id = :client_id
         ORDER BY user_id, name
         """
-        return self.fetch_all(sql)
+        params = {"client_id": user_id}
+        return self.fetch_all(sql, params)
 
     def delete_portfolio(self, user_id: int, name: str) -> None:
         """Delete a portfolio belonging to a user."""

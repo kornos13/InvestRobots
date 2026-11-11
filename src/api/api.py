@@ -6,7 +6,8 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.schemas import PortfolioIdResponse, UserIdResponse
+from api.schemas import BotIdResponse, PortfolioIdResponse, UserIdResponse
+from services.bot_service import BotService
 from services.portfolio_service import PortfolioService
 from services.user_service import UserService
 
@@ -109,6 +110,66 @@ def create_portfolio(
         error=False,
         message="Portfolio created successfully",
         portfolio_id=portfolio_id,
+    )
+
+
+@bot_router.post(
+    "/{user_id}/{bot_name}",
+    status_code=200,
+    tags=["Bots"],
+    response_model=BotIdResponse,
+)
+def create_bot(user_id: int, bot_name: str) -> None:
+    try:
+        bot_service = BotService()
+        bot_id = bot_service.create_bot(user_id, bot_name)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Bot not found") from exc
+
+    return BotIdResponse(
+        error=False,
+        message="Bot created successfully",
+        bot_id=bot_id,
+    )
+
+
+@bot_router.post(
+    "/{bot_id}/start",
+    status_code=200,
+    tags=["Bots"],
+    response_model=BotIdResponse,
+)
+def start_bot(bot_id: int) -> None:
+    try:
+        bot_service = BotService()
+        bot_service.start_bot(bot_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Bot not found") from exc
+
+    return BotIdResponse(
+        error=False,
+        message="Bot started successfully",
+        bot_id=bot_id,
+    )
+
+
+@bot_router.post(
+    "/{bot_id}/stop",
+    status_code=200,
+    tags=["Bots"],
+    response_model=BotIdResponse,
+)
+def stop_bot(bot_id: int) -> None:
+    try:
+        bot_service = BotService()
+        bot_service.stop_bot(bot_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Bot not found") from exc
+
+    return BotIdResponse(
+        error=False,
+        message="Bot stopped successfully",
+        bot_id=bot_id,
     )
 
 

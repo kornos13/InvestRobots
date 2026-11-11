@@ -17,3 +17,11 @@ class PortfolioIdResponse(BaseModel):
     error: bool = Field(..., description="Indicates if there was an error")
     message: str = Field(..., description="Message describing the result")
     portfolio_id: int = Field(..., description="ID of the portfolio")
+
+
+class BotIdResponse(BaseModel):
+    """API response containing a bot identifier."""
+
+    error: bool = Field(..., description="Indicates if there was an error")
+    message: str = Field(..., description="Message describing the result")
+    bot_id: int = Field(..., description="ID of the bot")

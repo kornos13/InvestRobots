@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.append(os.path.join(os.getcwd(), "src"))
-from repositories.bot import BotRepository
+from db.bot import BotRepository
 
 DB_FILE = "src/test.db"
 

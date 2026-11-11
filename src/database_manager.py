@@ -1,6 +1,6 @@
 """
-Central manager for all repositories.
-Responsible for initializing repositories, creating database tables,
+Central manager for all db.
+Responsible for initializing db, creating database tables,
 and coordinating operations between users, position, transactions,
 portfolios, and bots.
 """
@@ -9,11 +9,11 @@ import logging
 import os
 from pathlib import Path
 
-from repositories.bot import BotRepository
-from repositories.portfolio import PortfolioRepository
-from repositories.position import PositionRepository
-from repositories.transaction import TransactionRepository
-from repositories.user import UserRepository
+from db.bot import BotRepository
+from db.portfolio import PortfolioRepository
+from db.position import PositionRepository
+from db.transaction import TransactionRepository
+from db.user import UserRepository
 
 LOG_FILE = "logs/tradingplatform.log"
 DATABASE_DIR = "database"
@@ -31,7 +31,7 @@ logger.setLevel(getattr(logging, "INFO", logging.INFO))
 
 
 class DatabaseManager:
-    """Initialize database repositories and create their tables."""
+    """Initialize database db and create their tables."""
 
     def __init__(self, db_path: str = DB_FILE) -> None:
         os.makedirs(DATABASE_DIR, exist_ok=True)
@@ -42,7 +42,7 @@ class DatabaseManager:
         self.users = UserRepository(db_path)
         self.bots = BotRepository(db_path)
         self._init_tables()
-        logger.info("DatabaseManager initialized with repositories.")
+        logger.info("DatabaseManager initialized with db.")
 
     def _init_tables(self) -> None:
         for repo in (

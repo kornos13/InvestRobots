@@ -13,7 +13,7 @@ import sys
 import unittest
 
 sys.path.append(os.path.join(os.getcwd(), "src"))
-from repositories.transaction import TransactionRepository
+from db.transaction import TransactionRepository
 
 DB_FILE = "src/test.db"
 

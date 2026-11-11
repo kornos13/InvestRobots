@@ -3,7 +3,7 @@
 import logging
 import os
 
-from repositories.user import UserRepository
+from db.user import UserRepository
 
 DATABASE_DIR = "database"
 DB_FILE = os.path.join(DATABASE_DIR, "tradingplatform.db")

@@ -1,6 +1,6 @@
 """Transaction repository module for managing trade transaction records."""
 
-from repositories.repository import BaseRepository
+from db.repository import BaseRepository
 
 
 class TransactionRepository(BaseRepository):
