@@ -1,6 +1,5 @@
 """Pydantic request and response models for the API."""
 
-from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -19,4 +18,3 @@ class PortfolioIdResponse(BaseModel):
     error: bool = Field(..., description="Indicates if there was an error")
     message: str = Field(..., description="Message describing the result")
     portfolio_id: int = Field(..., description="ID of the portfolio")
-

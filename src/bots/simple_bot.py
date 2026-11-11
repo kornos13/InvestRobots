@@ -62,9 +62,7 @@ class TradingBot:
 
                 pct_change = (
                     float(
-                        close_series.pct_change(
-                            periods=self.pct_change_period
-                        ).iloc[-1]
+                        close_series.pct_change(periods=self.pct_change_period).iloc[-1]
                     )
                     * 100
                 )
@@ -95,12 +93,6 @@ class TradingBot:
 
                 if signal_type is None:
                     continue
-
-                intraday_df = fetch_data(
-                    ticker,
-                    interval="1m",
-                    period="1d",
-                )
 
                 signals.append(
                     TradeSignal(
