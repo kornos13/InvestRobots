@@ -1,3 +1,4 @@
+---
 x-airflow-common: &airflow-common
   image: local-airflow:2.10.5
   build:
@@ -6,7 +7,7 @@ x-airflow-common: &airflow-common
   environment:
     AIRFLOW__CORE__EXECUTOR: SequentialExecutor
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/sqlite/airflow.db
-    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
     # AIRFLOW__LOGGING__LOGGING_LEVEL: WARNING
     PYTHONPATH: /opt/airflow/src
   volumes:
@@ -15,24 +16,19 @@ x-airflow-common: &airflow-common
     - ./airflow/dags:/opt/airflow/dags
     - ./src:/opt/airflow/src
     - ./database:/opt/airflow/database
-  user: "${AIRFLOW_UID:-50000}:0"
-
+  user: ${AIRFLOW_UID:-50000}:0
 services:
   api:
     container_name: app
     build:
       context: .
       dockerfile: dockers/Dockerfile
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./database:/app/database
-      - ./logs:/app/logs
+    ports: [8000:8000]
+    volumes: [./database:/app/database, ./logs:/app/logs]
     command: >
       sh -c "python -c
       'from database_manager import DatabaseManager; DatabaseManager()' &&
       python -m uvicorn api.api:app --host 0.0.0.0 --port 8000"
-
   airflow-init:
     <<: *airflow-common
     entrypoint: /bin/bash
@@ -42,19 +38,19 @@ services:
         set -euo pipefail;
         airflow db migrate;
         if ! airflow users list --output json
-        | python -c 'import json, sys; sys.exit(0 if any(user["username"] == "airflow" for user in json.load(sys.stdin)) else 1)';
+        | python -c 'import json, sys; sys.exit(0 if any(user["username"] == "airflow"
+        for user in json.load(sys.stdin)) else 1)';
         then
-        airflow users create --username airflow --password airflow --firstname Airflow --lastname Admin --role Admin --email airflow@example.com;
+        airflow users create --username airflow --password airflow --firstname Airflow
+        --lastname Admin --role Admin --email airflow@example.com;
         fi
-    restart: "no"
-
+    restart: 'no'
   airflow-webserver:
     <<: *airflow-common
     command: webserver
-    ports:
-      - "8080:8080"
+    ports: [8080:8080]
     healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      test: [CMD, curl, --fail, http://localhost:8080/health]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -62,7 +58,6 @@ services:
       airflow-init:
         condition: service_completed_successfully
     restart: unless-stopped
-
   airflow-scheduler:
     <<: *airflow-common
     command: scheduler
