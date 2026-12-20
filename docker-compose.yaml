@@ -17,14 +17,15 @@ x-airflow-common: &airflow-common
     - ./src:/opt/airflow/src
     - ./database:/opt/airflow/database
   user: ${AIRFLOW_UID:-50000}:0
+x-my-app: &my_app
+  build:
+    context: .
+    dockerfile: dockers/Dockerfile
+  volumes: [./database:/app/database, ./logs:/app/logs]
 services:
   api:
     container_name: app
-    build:
-      context: .
-      dockerfile: dockers/Dockerfile
-    ports: [8000:8000]
-    volumes: [./database:/app/database, ./logs:/app/logs]
+    <<: *my_app
     command: >
       sh -c "python -c
       'from database_manager import DatabaseManager; DatabaseManager()' &&

@@ -30,6 +30,6 @@ repos:
         pass_filenames: false
         always_run: true
   - repo: https://github.com/lyz-code/yamlfix
-    rev: 1.17.0  # use latest stable version
+    rev: 1.17.0
     hooks:
       - id: yamlfix
