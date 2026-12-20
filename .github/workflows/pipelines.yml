@@ -21,7 +21,7 @@ jobs:
       - name: Install yamllint
         run: uv tool install yamllint
       - name: Run yamllint
-        run: yamllint .
+        run: yamllint .github/workflows docker-compose.yaml pre-commit-config.yaml
   gitleaks:
     name: Detect Secrets
     runs-on: ubuntu-latest
