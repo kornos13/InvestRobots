@@ -6,7 +6,8 @@ x-airflow-common: &airflow-common
     dockerfile: dockers/Dockerfile.airflow
   environment:
     AIRFLOW__CORE__EXECUTOR: SequentialExecutor
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/sqlite/airflow.db
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: >-
+      sqlite:////opt/airflow/sqlite/airflow.db
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
     # AIRFLOW__LOGGING__LOGGING_LEVEL: WARNING
     PYTHONPATH: /opt/airflow/src
@@ -39,11 +40,13 @@ services:
         set -euo pipefail;
         airflow db migrate;
         if ! airflow users list --output json
-        | python -c 'import json, sys; sys.exit(0 if any(user["username"] == "airflow"
-        for user in json.load(sys.stdin)) else 1)';
+        | python -c 'import json, sys; sys.exit(0 if any(
+        user["username"] == "airflow" for user in json.load(sys.stdin)
+        ) else 1)';
         then
-        airflow users create --username airflow --password airflow --firstname Airflow
-        --lastname Admin --role Admin --email airflow@example.com;
+        airflow users create --username airflow --password airflow
+        --firstname Airflow --lastname Admin --role Admin
+        --email airflow@example.com;
         fi
     restart: 'no'
   airflow-webserver:
